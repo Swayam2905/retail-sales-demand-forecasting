@@ -1,0 +1,108 @@
+// ===================================================================
+// DAX measures for the Retail Sales & Demand Forecasting model.
+// Tables: fact_sales, dim_date, dim_product, dim_region, fact_forecast_test,
+//         fact_forecast_future, fact_model_metrics, fact_inventory.
+// Create a "_Measures" table (Enter Data, one blank column) and paste these in.
+// ===================================================================
+
+// ---------- PAGE 1: EXECUTIVE OVERVIEW ----------
+Total Revenue = SUM ( fact_sales[revenue] )
+Total Units Sold = SUM ( fact_sales[units_sold] )
+Total Cost = SUM ( fact_sales[cost] )
+Total Profit = SUM ( fact_sales[profit] )
+Profit Margin % = DIVIDE ( [Total Profit], [Total Revenue] )
+Average Selling Price = DIVIDE ( [Total Revenue], [Total Units Sold] )
+
+Revenue PY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+Sales Growth YoY % = DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+Revenue MoM % =
+VAR Prev = CALCULATE ( [Total Revenue], DATEADD ( dim_date[Date], -1, MONTH ) )
+RETURN DIVIDE ( [Total Revenue] - Prev, Prev )
+
+Revenue Share % =
+DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( dim_product ) ) )
+
+Revenue Rank (Product) =
+RANKX ( ALLSELECTED ( dim_product[product_name] ), [Total Revenue], , DESC, Dense )
+
+Revenue 7D Avg =
+AVERAGEX ( DATESINPERIOD ( dim_date[Date], MAX ( dim_date[Date] ), -7, DAY ), [Total Revenue] )
+
+// ---------- PAGE 2: DEMAND FORECASTING ----------
+Actual Units (Test) = SUM ( fact_forecast_test[actual] )
+Predicted Units - LightGBM = SUM ( fact_forecast_test[lightgbm] )
+Predicted Units - Random Forest = SUM ( fact_forecast_test[random_forest] )
+Predicted Units - Seasonal Naive = SUM ( fact_forecast_test[seasonal_naive] )
+Predicted Units - Moving Average = SUM ( fact_forecast_test[moving_average] )
+Forecast Units (Next 16d) = SUM ( fact_forecast_future[forecast_units] )
+Forecast Revenue (Next 16d) =
+SUMX ( fact_forecast_future,
+    fact_forecast_future[forecast_units]
+        * RELATED ( dim_product[list_price] ) )   // approximate: list price, no promo discount
+
+Forecast Error (Units) = [Predicted Units - LightGBM] - [Actual Units (Test)]
+// Aggregated bias and WAPE of the aggregated (date x product x region) series. Row-level MAE/RMSLE
+// come from Python (fact_model_metrics) because they are computed at store-product-day grain.
+Forecast Bias % = DIVIDE ( [Forecast Error (Units)], [Actual Units (Test)] )
+WAPE (Aggregated) =
+DIVIDE ( SUMX ( fact_forecast_test, ABS ( fact_forecast_test[lightgbm] - fact_forecast_test[actual] ) ),
+         [Actual Units (Test)] )
+
+MAE (Test) =
+CALCULATE ( MAX ( fact_model_metrics[MAE] ), fact_model_metrics[split] = "test" )
+RMSLE (Test) =
+CALCULATE ( MAX ( fact_model_metrics[RMSLE] ), fact_model_metrics[split] = "test" )
+MAE (Validation) =
+CALCULATE ( MAX ( fact_model_metrics[MAE] ), fact_model_metrics[split] = "validation" )
+RMSLE (Validation) =
+CALCULATE ( MAX ( fact_model_metrics[RMSLE] ), fact_model_metrics[split] = "validation" )
+
+// ---------- PAGE 3: CATEGORY & PROMOTION ----------
+Promo Revenue = CALCULATE ( [Total Revenue], fact_sales[promotion_flag] = 1 )
+Non-Promo Revenue = CALCULATE ( [Total Revenue], fact_sales[promotion_flag] = 0 )
+Promo Revenue Share % = DIVIDE ( [Promo Revenue], [Total Revenue] )
+Avg Units per Store-Day (Promo) =
+DIVIDE ( CALCULATE ( [Total Units Sold], fact_sales[promotion_flag] = 1 ),
+         CALCULATE ( SUM ( fact_sales[store_days] ), fact_sales[promotion_flag] = 1 ) )
+Avg Units per Store-Day (Non-Promo) =
+DIVIDE ( CALCULATE ( [Total Units Sold], fact_sales[promotion_flag] = 0 ),
+         CALCULATE ( SUM ( fact_sales[store_days] ), fact_sales[promotion_flag] = 0 ) )
+Promotional Uplift % =
+DIVIDE ( [Avg Units per Store-Day (Promo)], [Avg Units per Store-Day (Non-Promo)] ) - 1
+Discount Given = SUM ( fact_sales[discount_value] )
+Discount Rate % = DIVIDE ( [Discount Given], SUM ( fact_sales[gross_revenue] ) )
+Seasonality Index =
+VAR AvgMonth = CALCULATE ( [Total Units Sold], ALLEXCEPT ( dim_date, dim_date[Year] ) ) / 12
+RETURN DIVIDE ( [Total Units Sold], AvgMonth )
+
+// ---------- PAGE 4: INVENTORY PLANNING ----------
+Current Inventory = SUM ( fact_inventory[current_inventory] )
+Forecast Demand 16d = SUM ( fact_inventory[forecast_demand_16d] )
+Suggested Reorder Qty = SUM ( fact_inventory[suggested_reorder_qty] )
+Safety Stock = SUM ( fact_inventory[safety_stock] )
+Excess Units = SUM ( fact_inventory[excess_units] )
+Days of Cover = DIVIDE ( [Current Inventory], [Forecast Demand 16d] / 16 )
+Stockout Risk SKUs =
+CALCULATE ( COUNTROWS ( fact_inventory ), fact_inventory[status] = "STOCKOUT_RISK" )
+At Risk SKUs =
+CALCULATE ( COUNTROWS ( fact_inventory ), fact_inventory[status] = "AT_RISK" )
+Excess SKUs = CALCULATE ( COUNTROWS ( fact_inventory ), fact_inventory[status] = "EXCESS" )
+Inventory Coverage % = DIVIDE ( [Current Inventory], [Forecast Demand 16d] )
+
+// ---------- CALCULATED TABLE: DATE DIMENSION ----------
+// (Alternative to the Power Query version in power_query/dim_date.m)
+dim_date =
+VAR MinD = MIN ( fact_sales[date] )
+VAR MaxD = MAX ( fact_forecast_future[date] )
+RETURN
+ADDCOLUMNS (
+    CALENDAR ( MinD, MaxD ),
+    "Year", YEAR ( [Date] ),
+    "Month Number", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "Weekday Number", WEEKDAY ( [Date], 2 ),
+    "Weekday", FORMAT ( [Date], "ddd" ),
+    "Is Weekend", IF ( WEEKDAY ( [Date], 2 ) >= 6, "Weekend", "Weekday" )
+)

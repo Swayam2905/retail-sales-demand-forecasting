@@ -1,0 +1,17 @@
+panel (3058000, 33) built in 4s; train=2,642,750, val=126,500, test=126,500, future=44,000
+[200]	valid_0's rmse: 0.452721
+[400]	valid_0's rmse: 0.452639
+LightGBM best iteration: 382 (147s)
+Random forest trained (261s)
+               model      split    MAE  RMSLE
+      Seasonal Naive validation 3.9966 0.6782
+Moving Average (28d) validation 3.1980 0.5425
+       Random Forest validation 2.6028 0.4595
+            LightGBM validation 2.5780 0.4526
+      Seasonal Naive       test 3.7961 0.6875
+Moving Average (28d)       test 3.0089 0.5388
+       Random Forest       test 2.5194 0.4669
+            LightGBM       test 2.4729 0.4590
+Best on validation (RMSLE then MAE): LightGBM
+done in 421 s
+ALLDONE

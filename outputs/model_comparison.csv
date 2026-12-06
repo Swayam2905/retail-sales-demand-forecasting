@@ -1,0 +1,9 @@
+model,split,MAE,RMSLE
+Seasonal Naive,validation,3.9966,0.6782
+Moving Average (28d),validation,3.198,0.5425
+Random Forest,validation,2.6028,0.4595
+LightGBM,validation,2.578,0.4526
+Seasonal Naive,test,3.7961,0.6875
+Moving Average (28d),test,3.0089,0.5388
+Random Forest,test,2.5194,0.4669
+LightGBM,test,2.4729,0.459

@@ -1,0 +1,56 @@
+product_id,product_name,category,list_price,cost_ratio,elasticity,base_rate
+P001,Core Lager Classic 330ml,Core Lager,129.35,0.63,1.353,7.794
+P002,Core Lager Gold 500ml,Core Lager,112.95,0.624,1.206,17.636
+P003,Core Lager Reserve 330ml,Core Lager,123.42,0.618,1.317,7.741
+P004,Core Lager Light 500ml,Core Lager,121.74,0.623,1.315,12.861
+P005,Core Lager Zero 330ml,Core Lager,91.54,0.616,1.226,8.258
+P006,Core Lager Citrus 500ml,Core Lager,132.67,0.604,1.185,11.257
+P007,Core Lager Dark 330ml,Core Lager,104.68,0.63,1.315,9.666
+P008,Core Lager Wheat 500ml,Core Lager,123.22,0.614,1.382,6.682
+P009,Core Lager Amber 330ml,Core Lager,91.14,0.595,1.358,11.205
+P010,Core Lager Smooth 500ml,Core Lager,98.06,0.62,1.21,11.003
+P011,Core Lager Crisp 330ml,Core Lager,112.31,0.613,1.248,8.683
+P012,Premium Lager Classic 330ml,Premium Lager,178.95,0.556,1.478,3.511
+P013,Premium Lager Gold 500ml,Premium Lager,222.69,0.592,1.525,9.869
+P014,Premium Lager Reserve 330ml,Premium Lager,212.3,0.593,1.584,5.014
+P015,Premium Lager Light 500ml,Premium Lager,157.71,0.603,1.586,2.528
+P016,Premium Lager Zero 330ml,Premium Lager,174.48,0.585,1.497,2.869
+P017,Premium Lager Citrus 500ml,Premium Lager,210.68,0.593,1.578,5.554
+P018,Premium Lager Dark 330ml,Premium Lager,196.73,0.589,1.467,5.962
+P019,Premium Lager Wheat 500ml,Premium Lager,153.33,0.58,1.546,6.458
+P020,Premium Lager Amber 330ml,Premium Lager,158.27,0.585,1.495,3.625
+P021,Premium Lager Smooth 500ml,Premium Lager,196.48,0.571,1.629,4.977
+P022,Premium Lager Crisp 330ml,Premium Lager,226.68,0.579,1.69,8.02
+P023,Craft Beer Classic 330ml,Craft Beer,297.87,0.549,2.066,1.666
+P024,Craft Beer Gold 500ml,Craft Beer,295.76,0.537,1.836,2.157
+P025,Craft Beer Reserve 330ml,Craft Beer,290.23,0.524,2.024,2.79
+P026,Craft Beer Light 500ml,Craft Beer,242.44,0.553,1.751,2.089
+P027,Craft Beer Zero 330ml,Craft Beer,265.0,0.559,1.986,2.757
+P028,Craft Beer Citrus 500ml,Craft Beer,237.24,0.573,1.797,1.684
+P029,Craft Beer Dark 330ml,Craft Beer,308.78,0.543,2.025,3.792
+P030,Craft Beer Wheat 500ml,Craft Beer,270.74,0.575,1.821,2.423
+P031,Craft Beer Amber 330ml,Craft Beer,260.95,0.574,1.773,2.119
+P032,Craft Beer Smooth 500ml,Craft Beer,289.62,0.577,2.049,5.292
+P033,Craft Beer Crisp 330ml,Craft Beer,362.53,0.572,1.907,4.68
+P034,Non-Alcoholic Classic 330ml,Non-Alcoholic,108.6,0.671,1.17,4.851
+P035,Non-Alcoholic Gold 500ml,Non-Alcoholic,107.34,0.644,1.305,2.161
+P036,Non-Alcoholic Reserve 330ml,Non-Alcoholic,76.14,0.682,1.117,3.366
+P037,Non-Alcoholic Light 500ml,Non-Alcoholic,99.97,0.685,1.127,2.674
+P038,Non-Alcoholic Zero 330ml,Non-Alcoholic,108.87,0.691,1.2,3.716
+P039,Non-Alcoholic Citrus 500ml,Non-Alcoholic,70.7,0.642,1.112,5.344
+P040,Non-Alcoholic Dark 330ml,Non-Alcoholic,76.09,0.66,1.247,2.311
+P041,Non-Alcoholic Wheat 500ml,Non-Alcoholic,79.99,0.68,1.252,2.202
+P042,Non-Alcoholic Amber 330ml,Non-Alcoholic,76.55,0.635,1.303,3.217
+P043,Non-Alcoholic Smooth 500ml,Non-Alcoholic,85.05,0.659,1.239,7.302
+P044,Non-Alcoholic Crisp 330ml,Non-Alcoholic,84.32,0.688,1.086,4.461
+P045,Hard Seltzer Classic 330ml,Hard Seltzer,154.38,0.576,1.671,3.546
+P046,Hard Seltzer Gold 500ml,Hard Seltzer,177.64,0.606,1.956,2.812
+P047,Hard Seltzer Reserve 330ml,Hard Seltzer,142.72,0.617,1.626,5.506
+P048,Hard Seltzer Light 500ml,Hard Seltzer,168.06,0.618,1.704,2.974
+P049,Hard Seltzer Zero 330ml,Hard Seltzer,152.42,0.622,1.837,2.522
+P050,Hard Seltzer Citrus 500ml,Hard Seltzer,136.19,0.596,1.855,1.451
+P051,Hard Seltzer Dark 330ml,Hard Seltzer,141.77,0.585,1.705,1.953
+P052,Hard Seltzer Wheat 500ml,Hard Seltzer,167.16,0.576,1.644,2.711
+P053,Hard Seltzer Amber 330ml,Hard Seltzer,120.23,0.619,1.732,2.866
+P054,Hard Seltzer Smooth 500ml,Hard Seltzer,174.47,0.58,1.722,3.013
+P055,Hard Seltzer Crisp 330ml,Hard Seltzer,118.08,0.571,1.64,3.552

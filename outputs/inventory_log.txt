@@ -1,0 +1,6 @@
+status
+AT_RISK          1643
+HEALTHY          1030
+STOCKOUT_RISK      76
+EXCESS              1
+total suggested reorder units: 91161

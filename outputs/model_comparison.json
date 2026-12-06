@@ -1,0 +1,66 @@
+{
+  "selected_model_validation": "LightGBM",
+  "selection_rule": "lowest validation RMSLE, then MAE; business check: must beat baselines on both metrics",
+  "lightgbm_best_iteration": 382,
+  "rows": {
+    "train": 2642750,
+    "val": 126500,
+    "test": 126500,
+    "future": 44000
+  },
+  "forecast_window": [
+    "2026-01-01",
+    "2026-01-16"
+  ],
+  "train_seconds": 421,
+  "metrics": [
+    {
+      "model": "Seasonal Naive",
+      "split": "validation",
+      "MAE": 3.9966,
+      "RMSLE": 0.6782
+    },
+    {
+      "model": "Moving Average (28d)",
+      "split": "validation",
+      "MAE": 3.198,
+      "RMSLE": 0.5425
+    },
+    {
+      "model": "Random Forest",
+      "split": "validation",
+      "MAE": 2.6028,
+      "RMSLE": 0.4595
+    },
+    {
+      "model": "LightGBM",
+      "split": "validation",
+      "MAE": 2.578,
+      "RMSLE": 0.4526
+    },
+    {
+      "model": "Seasonal Naive",
+      "split": "test",
+      "MAE": 3.7961,
+      "RMSLE": 0.6875
+    },
+    {
+      "model": "Moving Average (28d)",
+      "split": "test",
+      "MAE": 3.0089,
+      "RMSLE": 0.5388
+    },
+    {
+      "model": "Random Forest",
+      "split": "test",
+      "MAE": 2.5194,
+      "RMSLE": 0.4669
+    },
+    {
+      "model": "LightGBM",
+      "split": "test",
+      "MAE": 2.4729,
+      "RMSLE": 0.459
+    }
+  ]
+}

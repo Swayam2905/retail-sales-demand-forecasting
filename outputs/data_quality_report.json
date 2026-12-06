@@ -1,0 +1,14 @@
+{
+  "raw_rows": 3014609,
+  "duplicate_rows_removed": 609,
+  "invalid_price_rows_dropped": 0,
+  "missing_inventory_available": 1516,
+  "missing_discount_percentage": 890,
+  "extreme_units_corrected": 148,
+  "statistical_outliers_kept": 0,
+  "iqr_flagged_not_removed": 54312,
+  "clean_rows": 3014000,
+  "date_min": "2023-01-01",
+  "date_max": "2025-12-31",
+  "stockout_rate_pct": 0.306
+}
